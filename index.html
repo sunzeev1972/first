@@ -1,353 +1,330 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Employee Information Form</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Document Submission Entry</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 16px;
+      color: #202124;
+    }
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      margin-bottom: 14px;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .col {
+      flex: 1;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #5f6368;
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 14px;
+      background-color: #ffffff;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #1a73e8;
+    }
+    input[readonly] {
+      background-color: #f1f3f4;
+      color: #3c4043;
+      cursor: not-allowed;
+    }
+    .search-box {
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      background-color: #1a73e8;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1557b0;
+    }
+    button:disabled {
+      background-color: #9aa0a6;
+      cursor: not-allowed;
+    }
+    .btn-save {
+      width: 100%;
+      background-color: #188038;
+      margin-top: 6px;
+      padding: 11px;
+    }
+    .btn-save:hover {
+      background-color: #137333;
+    }
+    #lookupMsg, #status {
+      font-size: 13px;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+    .error { color: #d93025; }
+    .success { color: #188038; }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-            padding: 40px;
-            max-width: 500px;
-            width: 100%;
-        }
-
-        h1 {
-            color: #333;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            color: #555;
-            font-weight: 500;
-        }
-
-        input[type="text"] {
-            width: 100%;
-            padding: 10px 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 5px;
-            font-size: 16px;
-            transition: border-color 0.3s;
-        }
-
-        input[type="text"]:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-
-        button:hover {
-            transform: translateY(-2px);
-        }
-
-        .employee-info {
-            margin-top: 30px;
-            padding: 20px;
-            background: #f5f5f5;
-            border-radius: 5px;
-            display: none;
-        }
-
-        .employee-info.show {
-            display: block;
-        }
-
-        .info-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .info-row:last-child {
-            border-bottom: none;
-        }
-
-        .info-label {
-            font-weight: 600;
-            color: #333;
-        }
-
-        .info-value {
-            color: #666;
-        }
-
-        .error {
-            color: #d32f2f;
-            margin-top: 10px;
-            padding: 10px;
-            background: #ffebee;
-            border-radius: 5px;
-            display: none;
-        }
-
-        .error.show {
-            display: block;
-        }
-
-        .loading {
-            color: #667eea;
-            margin-top: 10px;
-            padding: 10px;
-            background: #e3f2fd;
-            border-radius: 5px;
-            display: none;
-            text-align: center;
-        }
-
-        .loading.show {
-            display: block;
-        }
-
-        .config-section {
-            background: #f5f5f5;
-            padding: 15px;
-            border-radius: 5px;
-            margin-bottom: 20px;
-            font-size: 12px;
-            color: #666;
-        }
-
-        .config-section input {
-            font-size: 12px;
-            margin-top: 5px;
-        }
-    </style>
+    @media (max-width: 480px) {
+      body { padding: 10px; }
+      .row {
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      input, select, button {
+        font-size: 16px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Employee Information</h1>
-        
-        <div class="config-section">
-            <p><strong>Setup Instructions:</strong></p>
-            <p style="margin-top: 5px;">1. Paste your Google Sheets ID below</p>
-            <input type="text" id="sheetsId" placeholder="Paste Google Sheets ID here" style="width: 100%; padding: 8px;">
-            <button onclick="setSheetId()" style="margin-top: 8px; padding: 8px; font-size: 12px;">Save Sheet ID</button>
-            <p style="margin-top: 10px; color: #999;">Find your Sheet ID in the URL: docs.google.com/spreadsheets/d/<strong>SHEET_ID_HERE</strong>/edit</p>
+  <div class="container">
+    <h2>Bank Document Submission Entry</h2>
+
+    <div class="card">
+      <label for="empIdInput">Enter Emp. ID (e.g., SERP/00362)</label>
+      <div class="search-box">
+        <input
+          type="text"
+          id="empIdInput"
+          placeholder="SERP/00362"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();lookupEmployee();}"
+        >
+        <button type="button" id="fetchBtn" onclick="lookupEmployee()">Fetch</button>
+      </div>
+      <div id="lookupMsg"></div>
+
+      <div class="row" style="margin-top: 12px;">
+        <div class="col">
+          <label for="empName">Emp. Name</label>
+          <input type="text" id="empName" readonly>
         </div>
-
-        <div class="form-group">
-            <label for="employeeId">Employee ID:</label>
-            <input type="text" id="employeeId" placeholder="Enter employee ID (e.g., E001, E002)">
+        <div class="col">
+          <label for="desig">Designation</label>
+          <input type="text" id="desig" readonly>
         </div>
+      </div>
 
-        <button onclick="searchEmployee()">Search</button>
-
-        <div id="loading" class="loading">Loading employee data...</div>
-        <div id="error" class="error"></div>
-
-        <div id="employeeInfo" class="employee-info">
-            <div class="info-row">
-                <span class="info-label">Employee ID:</span>
-                <span class="info-value" id="displayId"></span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Name:</span>
-                <span class="info-value" id="displayName"></span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Workplace:</span>
-                <span class="info-value" id="displayWorkplace"></span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Department:</span>
-                <span class="info-value" id="displayDepartment"></span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Position:</span>
-                <span class="info-value" id="displayPosition"></span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Email:</span>
-                <span class="info-value" id="displayEmail"></span>
-            </div>
+      <div class="row">
+        <div class="col">
+          <label for="mandal">Mandal</label>
+          <input type="text" id="mandal" readonly>
         </div>
+        <div class="col">
+          <label for="workPlace">Work Place</label>
+          <input type="text" id="workPlace" readonly>
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom: 0;">
+        <div class="col">
+          <label for="phoneNo">Phone No.</label>
+          <input type="text" id="phoneNo" readonly>
+        </div>
+      </div>
     </div>
 
-    <script>
-        let employees = [];
+    <div class="card">
+      <form id="entryForm" onsubmit="submitData(event)">
+        <div class="row">
+          <div class="col">
+            <label for="bank">Bank *</label>
+            <select id="bank" required>
+              <option value="">Loading banks...</option>
+            </select>
+          </div>
+          <div class="col">
+            <label for="branch">Branch *</label>
+            <input type="text" id="branch" required placeholder="e.g., Anantapur Main">
+          </div>
+        </div>
 
-        // Get sheet ID from localStorage or use default
-        function initializeSheet() {
-            const savedId = localStorage.getItem('googleSheetId');
-            if (savedId) {
-                document.getElementById('sheetsId').value = savedId;
-                loadEmployeeData();
-            }
-        }
+        <div class="row">
+          <div class="col">
+            <label for="noOfDocs">No. of Documents Submitted *</label>
+            <input type="number" id="noOfDocs" min="0" required placeholder="0">
+          </div>
+          <div class="col">
+            <label for="amountLakhs">Amount (in Lakhs) *</label>
+            <input type="number" id="amountLakhs" step="0.01" min="0" required placeholder="0.00">
+          </div>
+        </div>
 
-        // Save and load sheet ID
-        function setSheetId() {
-            const sheetsId = document.getElementById('sheetsId').value.trim();
-            if (!sheetsId) {
-                alert('Please paste a Google Sheets ID');
-                return;
-            }
-            localStorage.setItem('googleSheetId', sheetsId);
-            loadEmployeeData();
-        }
+        <button type="submit" id="saveBtn" class="btn-save" disabled>Save to Data Sheet</button>
+        <div id="status"></div>
+      </form>
+    </div>
+  </div>
 
-        // Load data from Google Sheets
-        async function loadEmployeeData() {
-            const sheetsId = localStorage.getItem('googleSheetId');
-            if (!sheetsId) {
-                showError('Please set your Google Sheets ID first');
-                return;
-            }
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzggowT_U7SI6BPmpQngfYo7mOVxdxSRk5GHriCMFXpmsTbI6n2VyN0yZSIl2z2rbfIIw/exec';
+    let currentEmpId = '';
 
-            showLoading(true);
-            try {
-                // Google Sheets CSV export URL
-                const url = `https://docs.google.com/spreadsheets/d/${sheetsId}/export?format=csv`;
-                
-                const response = await fetch(url);
-                if (!response.ok) {
-                    throw new Error('Failed to fetch data. Check your Sheet ID and ensure it\'s publicly accessible.');
-                }
+    async function loadBanks() {
+      const bankSelect = document.getElementById('bank');
+      try {
+        const res = await fetch(`${API_URL}?action=getBanks`);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Failed to load banks');
 
-                const csv = await response.text();
-                employees = parseCSV(csv);
-                showLoading(false);
-                showSuccess(`Loaded ${employees.length} employees from Google Sheets`);
-            } catch (error) {
-                showLoading(false);
-                showError(error.message);
-            }
-        }
-
-        // Parse CSV data
-        function parseCSV(csv) {
-            const lines = csv.trim().split('\n');
-            if (lines.length < 2) return [];
-
-            const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
-            const employees = [];
-
-            for (let i = 1; i < lines.length; i++) {
-                const values = lines[i].split(',').map(v => v.trim());
-                if (values.length < 1 || !values[0]) continue;
-
-                const employee = {};
-                headers.forEach((header, index) => {
-                    employee[header] = values[index] || '';
-                });
-                employees.push(employee);
-            }
-
-            return employees;
-        }
-
-        // Search for employee
-        function searchEmployee() {
-            if (employees.length === 0) {
-                showError('No employee data loaded. Please set your Google Sheets ID first.');
-                return;
-            }
-
-            const employeeId = document.getElementById('employeeId').value.trim().toUpperCase();
-            const errorDiv = document.getElementById('error');
-            const infoDiv = document.getElementById('employeeInfo');
-
-            errorDiv.classList.remove('show');
-            infoDiv.classList.remove('show');
-
-            if (!employeeId) {
-                showError('Please enter an employee ID');
-                return;
-            }
-
-            // Search for employee (match with 'id' or 'employee id' column)
-            const employee = employees.find(emp => 
-                (emp.id || emp['employee id'] || emp['employeeid'] || '').toUpperCase() === employeeId
-            );
-
-            if (!employee) {
-                showError(`No employee found with ID: ${employeeId}`);
-                return;
-            }
-
-            // Display employee information
-            document.getElementById('displayId').textContent = employee.id || employee['employee id'] || '';
-            document.getElementById('displayName').textContent = employee.name || employee['employee name'] || '';
-            document.getElementById('displayWorkplace').textContent = employee.workplace || employee['work place'] || '';
-            document.getElementById('displayDepartment').textContent = employee.department || '';
-            document.getElementById('displayPosition').textContent = employee.position || employee['job title'] || '';
-            document.getElementById('displayEmail').textContent = employee.email || '';
-
-            infoDiv.classList.add('show');
-        }
-
-        function showError(message) {
-            const errorDiv = document.getElementById('error');
-            errorDiv.textContent = message;
-            errorDiv.classList.add('show');
-        }
-
-        function showLoading(show) {
-            const loadingDiv = document.getElementById('loading');
-            if (show) {
-                loadingDiv.classList.add('show');
-            } else {
-                loadingDiv.classList.remove('show');
-            }
-        }
-
-        function showSuccess(message) {
-            const errorDiv = document.getElementById('error');
-            errorDiv.textContent = message;
-            errorDiv.style.background = '#e8f5e9';
-            errorDiv.style.color = '#2e7d32';
-            errorDiv.classList.add('show');
-            setTimeout(() => errorDiv.classList.remove('show'), 3000);
-        }
-
-        // Allow search on Enter key press
-        document.getElementById('employeeId').addEventListener('keypress', function(event) {
-            if (event.key === 'Enter') {
-                searchEmployee();
-            }
+        bankSelect.innerHTML = '<option value="">-- Select Bank --</option>';
+        (data.banks || []).forEach((bankName) => {
+          const opt = document.createElement('option');
+          opt.value = bankName;
+          opt.textContent = bankName;
+          bankSelect.appendChild(opt);
         });
+      } catch (err) {
+        bankSelect.innerHTML = '<option value="">Error loading banks</option>';
+      }
+    }
 
-        // Initialize on page load
-        window.addEventListener('load', initializeSheet);
-    </script>
+    function clearEmployeeFields() {
+      currentEmpId = '';
+      document.getElementById('empName').value = '';
+      document.getElementById('desig').value = '';
+      document.getElementById('mandal').value = '';
+      document.getElementById('workPlace').value = '';
+      document.getElementById('phoneNo').value = '';
+    }
+
+    async function lookupEmployee() {
+      const empId = document.getElementById('empIdInput').value.trim();
+      const msg = document.getElementById('lookupMsg');
+      const fetchBtn = document.getElementById('fetchBtn');
+
+      if (!empId) {
+        msg.className = 'error';
+        msg.textContent = 'Please enter an Emp. ID first.';
+        return;
+      }
+
+      msg.className = '';
+      msg.textContent = 'Searching Master sheet...';
+      fetchBtn.disabled = true;
+      document.getElementById('saveBtn').disabled = true;
+
+      try {
+        const url = `${API_URL}?action=getEmployee&empId=${encodeURIComponent(empId)}`;
+        const res = await fetch(url);
+        const result = await res.json();
+        if (!result.ok) throw new Error(result.error || 'Lookup failed');
+
+        if (result.employee) {
+          const emp = result.employee;
+          currentEmpId = emp.empId;
+          document.getElementById('empIdInput').value = emp.empId;
+          document.getElementById('empName').value = emp.empName;
+          document.getElementById('desig').value = emp.desig;
+          document.getElementById('mandal').value = emp.mandal;
+          document.getElementById('workPlace').value = emp.workPlace;
+          document.getElementById('phoneNo').value = emp.phoneNo;
+          msg.className = 'success';
+          msg.textContent = 'Employee found!';
+          document.getElementById('saveBtn').disabled = false;
+          document.getElementById('bank').focus();
+        } else {
+          clearEmployeeFields();
+          msg.className = 'error';
+          msg.textContent = 'Emp. ID not found in Master sheet.';
+        }
+      } catch (err) {
+        clearEmployeeFields();
+        msg.className = 'error';
+        msg.textContent = 'Lookup error: ' + err.message;
+      } finally {
+        fetchBtn.disabled = false;
+      }
+    }
+
+    async function submitData(e) {
+      e.preventDefault();
+      if (!currentEmpId) return;
+
+      const saveBtn = document.getElementById('saveBtn');
+      const status = document.getElementById('status');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+      status.className = '';
+      status.textContent = '';
+
+      const payload = {
+        action: 'saveEntry',
+        data: {
+          empId: currentEmpId,
+          mandal: document.getElementById('mandal').value,
+          workPlace: document.getElementById('workPlace').value,
+          empName: document.getElementById('empName').value,
+          desig: document.getElementById('desig').value,
+          phoneNo: document.getElementById('phoneNo').value,
+          bank: document.getElementById('bank').value,
+          branch: document.getElementById('branch').value.trim(),
+          noOfDocs: document.getElementById('noOfDocs').value,
+          amountLakhs: document.getElementById('amountLakhs').value
+        }
+      };
+
+      try {
+        // Use text/plain to avoid CORS preflight before Apps Script's 302 redirect
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (!result.ok) throw new Error(result.error || 'Failed to save entry');
+
+        status.className = 'success';
+        status.textContent = result.message || 'Record saved successfully!';
+        document.getElementById('entryForm').reset();
+        document.getElementById('empIdInput').value = '';
+        document.getElementById('lookupMsg').textContent = '';
+        clearEmployeeFields();
+        saveBtn.textContent = 'Save to Data Sheet';
+        document.getElementById('empIdInput').focus();
+      } catch (err) {
+        status.className = 'error';
+        status.textContent = 'Save error: ' + err.message;
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save to Data Sheet';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadBanks);
+  </script>
 </body>
 </html>
